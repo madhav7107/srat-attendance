@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Ram Auto & Tractors - Attendance System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="main-header">
+            <div class="logo-area">
+                <div class="logo-img-container">
+                    <img src="logo.png" alt="Logo" class="custom-logo">
+                </div>
+                <div>
+                    <h1>Shree Ram Auto & Tractors</h1>
+                    <p>Live Attendance Dashboard</p>
+                </div>
+            </div>
+            
+            <div class="controls-card">
+                <div class="input-group">
+                    <label>Shift Date</label>
+                    <input type="date" id="attendance-date">
+                </div>
+                <div class="input-group">
+                    <label>Active Shift</label>
+                    <select id="shift-select">
+                        <option value="General">General (10:00 - 21:00)</option>
+                        <option value="Shift-A">Shift A (06:00 - 14:00)</option>
+                        <option value="Shift-B">Shift B (14:00 - 22:00)</option>
+                        <option value="Shift-C">Shift C (22:00 - 06:00)</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="card card-total">
+                <div class="card-icon">👥</div>
+                <div>
+                    <h3>Total Workforce</h3>
+                    <p id="total-workers">0</p>
+                </div>
+            </div>
+            <div class="card card-present">
+                <div class="card-icon">⚡</div>
+                <div>
+                    <h3>Present Today</h3>
+                    <p id="total-present">0</p>
+                </div>
+            </div>
+            <div class="card card-absent">
+                <div class="card-icon">⚠️</div>
+                <div>
+                    <h3>Absent</h3>
+                    <p id="total-absent">0</p>
+                </div>
+            </div>
+            <div class="card card-leave">
+                <div class="card-icon">📝</div>
+                <div>
+                    <h3>On Leave</h3>
+                    <p id="total-leave">0</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="action-panel">
+            <h2>Manage Workforce</h2>
+            <div class="form-row">
+                <input type="text" id="new-id" placeholder="Emp ID (e.g., M101)">
+                <input type="text" id="new-name" placeholder="Full Worker Name">
+                <input type="text" id="new-dept" placeholder="Department (e.g., Assembly)">
+                <button class="btn btn-add" onclick="addNewWorker()">+ Add to Floor</button>
+            </div>
+        </section>
+
+        <main class="data-table-wrapper">
+            <div class="responsive-table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Worker Identity</th>
+                            <th>Department</th>
+                            <th style="text-align: center;">Attendance Status</th>
+                            <th style="text-align: center;">In Time (HH:MM)</th>
+                            <th style="text-align: center;">Out Time (HH:MM)</th>
+                            <th style="text-align: center;">Overtime (HH:MM)</th>
+                            <th style="text-align: center;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        </tbody>
+                </table>
+            </div>
+        </main>
+
+        <footer class="footer-actions">
+            <button class="btn btn-secondary" onclick="exportToExcel()">📥 Export Report</button>
+            <button class="btn btn-primary" onclick="saveAttendance()">🔒 Lock & Save Attendance</button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

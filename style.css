@@ -1,0 +1,360 @@
+:root {
+    --bg-app: #f4f7fe;
+    --panel-white: #ffffff;
+    --text-main: #1b2559;
+    --text-muted: #a3aed0;
+    --accent-blue: #4318ff;
+    --accent-blue-hover: #3311cc;
+    --success: #05cd99;
+    --danger: #ee5d50;
+    --warning: #ffb547;
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --shadow-sm: 0 4px 20px rgba(112, 144, 176, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    padding: 20px 10px;
+}
+
+.app-container {
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+/* Header Area */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Logo Image box styling - ઓપ્ટિમાઇઝ્ડ સાઇઝ */
+.logo-img-container {
+    width: 75px;
+    height: 75px;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid #e0e5f2;
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+}
+
+.custom-logo {
+    width: 200%;
+    height: 200%;
+    object-fit: contain;
+    padding: 0px;
+}
+
+.logo-area h1 { 
+    font-size: 24px; 
+    font-weight: 700; 
+    color: var(--text-main); 
+    line-height: 1.2;
+}
+
+.logo-area p { 
+    color: var(--text-muted); 
+    font-size: 13px; 
+}
+
+.controls-card {
+    background: var(--panel-white);
+    padding: 15px 20px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.input-group label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.input-group input, .input-group select {
+    padding: 8px 12px;
+    border: 1px solid #e0e5f2;
+    border-radius: var(--radius-md);
+    color: var(--text-main);
+    font-weight: 600;
+    outline: none;
+    background: #f8f9fc;
+}
+
+/* Modern Stats Dashboard */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: var(--panel-white);
+    padding: 15px 20px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.2s;
+}
+.card:hover { transform: translateY(-3px); }
+
+.card-icon {
+    font-size: 22px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.card h3 { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+.card p { font-size: 22px; font-weight: 700; }
+
+.card-total .card-icon { background: #eef2ff; color: var(--accent-blue); }
+.card-present .card-icon { background: #e6faf4; color: var(--success); }
+.card-absent .card-icon { background: #fdedec; color: var(--danger); }
+.card-leave .card-icon { background: #fff8ec; color: var(--warning); }
+
+/* Workforce Control Panel */
+.action-panel {
+    background: var(--panel-white);
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 25px;
+}
+
+.action-panel h2 { font-size: 16px; margin-bottom: 15px; font-weight: 700; }
+
+.form-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.form-row input {
+    padding: 12px 16px;
+    border: 1px solid #e0e5f2;
+    border-radius: var(--radius-md);
+    flex: 1;
+    min-width: 180px;
+    background: #f8f9fc;
+    font-size: 14px;
+    color: var(--text-main);
+    outline: none;
+}
+.form-row input:focus { border-color: var(--accent-blue); }
+
+/* Modern Premium Table WITH Horizontal Scroll Feature */
+.data-table-wrapper {
+    background: var(--panel-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+/* આ નવો ક્લાસ ટેબલને મોબાઈલમાં આડું સ્ક્ર્રોલ કરાવશે */
+.responsive-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* સ્મૂધ સ્ક્ર્રોલિંગ આઇફોન માટે */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px; /* ટેબલની લઘુત્તમ પહોળાઈ લોક કરી જેથી મોબાઈલમાં ભેગું ન થઈ જાય */
+}
+
+th {
+    background-color: #f8f9fc;
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e0e5f2;
+    text-align: left;
+}
+
+td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #f4f7fe;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+tr:last-child td { border: none; }
+tr:hover { background-color: #fafbfc; }
+
+/* Custom Badge Radio Switches */
+.status-pill-box {
+    display: inline-flex;
+    background: #f4f7fe;
+    padding: 4px;
+    border-radius: 30px;
+    gap: 2px;
+}
+
+.status-pill-box label { cursor: pointer; }
+.status-pill-box input[type="radio"] { display: none; }
+
+.status-txt {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+}
+
+input[value="Present"]:checked + .status-txt { background: var(--success); color: white; box-shadow: 0 4px 10px rgba(5, 205, 153, 0.3); }
+input[value="Absent"]:checked + .status-txt { background: var(--danger); color: white; box-shadow: 0 4px 10px rgba(238, 93, 80, 0.3); }
+input[value="Leave"]:checked + .status-txt { background: var(--warning); color: white; box-shadow: 0 4px 10px rgba(255, 181, 71, 0.3); }
+
+/* Custom Split Time Input Box Style */
+.time-box-container {
+    display: inline-flex;
+    align-items: center;
+    background: #f8f9fc;
+    border: 1px solid #e0e5f2;
+    border-radius: var(--radius-md);
+    padding: 4px 8px;
+}
+
+.time-num-input {
+    width: 35px;
+    border: none;
+    background: transparent;
+    font-weight: 600;
+    color: var(--text-main);
+    font-size: 14px;
+    text-align: center;
+    outline: none;
+}
+
+.time-num-input::-webkit-inner-spin-button, 
+.time-num-input::-webkit-outer-spin-button { 
+    -webkit-appearance: none; 
+    margin: 0; 
+}
+.time-divider {
+    font-weight: 700;
+    color: var(--text-muted);
+    padding: 0 2px;
+}
+
+/* Modern Buttons */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.btn-add { background: var(--accent-blue); color: white; width: 100%; }
+@media (min-width: 768px) { .btn-add { width: auto; } }
+.btn-add:hover { background: var(--accent-blue-hover); }
+
+.btn-primary { background: linear-gradient(135deg, #868cff 0%, #4318ff 100%); color: white; box-shadow: 0 4px 15px rgba(67, 24, 255, 0.3); }
+.btn-primary:hover { transform: translateY(-1px); }
+
+.btn-secondary { background: #e0e5f2; color: var(--text-main); }
+.btn-secondary:hover { background: #d2d8e8; }
+
+.btn-row-edit {
+    background: #e0f2fe;
+    color: #0284c7;
+    border: none;
+    padding: 6px 12px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    transition: 0.2s;
+    margin-right: 5px;
+}
+.btn-row-edit:hover { background: #0284c7; color: white; }
+
+.btn-row-delete {
+    background: #fdedec;
+    color: var(--danger);
+    border: none;
+    padding: 6px 12px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    transition: 0.2s;
+}
+.btn-row-delete:hover { background: var(--danger); color: white; }
+
+.footer-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+/* 📱 ખાસ મોબાઈલ સ્ક્રીન માટેનું મીડિયા ક્વેરી સેટિંગ */
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .controls-card {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .input-group {
+        flex: 1;
+    }
+    .footer-actions {
+        flex-direction: column;
+    }
+    .footer-actions .btn {
+        width: 100%;
+    }
+}
